@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<base target="_top">
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	
+	<title>TP Web Mapping</title>
+	
+	<link rel="shortcut icon" type="image/x-icon" href="docs/images/favicon.ico" />
+
+	<!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" 
+	integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+
+	<!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" 
+	integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+	<style>
+		html, body {
+			height: 100%;
+			margin: 0;
+			font-family: Arial, sans-serif;
+			background-color: #f8f9fa;
+		}
+		h1 {
+			text-align: center;
+			margin-top: 10px;
+			color: #333;
+		}
+		#map {
+			width: 90%;
+			height: 80vh;
+			margin: 20px auto;
+			border: 3px solid #0078A8;
+			border-radius: 10px;
+			box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+		}
+	</style>
+
+</head>
+<body>
+
+	<h1>🗺️ TP Web Mapping</h1>
+
+	<div id="map"></div>
+
+	<script>
+		// Initialisation de la carte
+		const map = L.map('map').setView([33.97, -6.8], 15);
+
+		// Fond de carte OpenStreetMap
+		const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+			maxZoom: 19,
+			attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+		}).addTo(map);
+
+		// Marqueur principal
+		const marker = L.marker([33.9762, -6.8674]).addTo(map)
+			.bindPopup('<b>Position principale</b><br>Bienvenue sur ma carte !');
+
+		// Cercle
+		const circle = L.circle([33.9755, -6.8680], {
+			color: 'blue',
+			fillColor: '#3f8df5',
+			fillOpacity: 0.4,
+			radius: 300
+		}).addTo(map).bindPopup('Zone d’influence (cercle bleu)');
+
+		// Polygone
+		const polygon = L.polygon([
+			[33.9766, -6.8678],
+			[33.9763, -6.8671],
+			[33.9758, -6.8672],
+			[33.9756, -6.8679]
+		], {
+			color: 'green',
+			fillColor: '#5dd65d',
+			fillOpacity: 0.5
+		}).addTo(map).bindPopup('Polygone - Zone verte');
+
+		// Icônes personnalisées
+		const customIcon = L.icon({
+			iconUrl: 'https://cdn-icons-png.flaticon.com/512/854/854878.png',
+			iconSize: [40, 40],
+			iconAnchor: [20, 40],
+			popupAnchor: [0, -35]
+		});
+
+		const marker2 = L.marker([33.9770, -6.8668], { icon: customIcon })
+			.addTo(map)
+			.bindPopup('<b>Icône personnalisée</b><br>Localisation spéciale.');
+
+		// Polyligne (trajet)
+		const polyline = L.polyline([
+			[33.9758, -6.8683],
+			[33.9761, -6.8679],
+			[33.9765, -6.8673],
+			[33.9769, -6.8668]
+		], {
+			color: 'purple',
+			weight: 4,
+			opacity: 0.7,
+			dashArray: '10,5'
+		}).addTo(map).bindPopup('Itinéraire (polyligne violette)');
+
+		// Popup indépendante
+		const popup = L.popup()
+			.setLatLng([33.9772, -6.8675])
+			.setContent('Ceci est un popup isolé.')
+			.openOn(map);
+
+		// Interaction clic utilisateur
+		function onMapClick(e) {
+			popup
+				.setLatLng(e.latlng)
+				.setContent(`Vous avez cliqué à la position :<br>${e.latlng.toString()}`)
+				.openOn(map);
+		}
+
+		map.on('click', onMapClick);
+	</script>
+
+</body>
+</html>
